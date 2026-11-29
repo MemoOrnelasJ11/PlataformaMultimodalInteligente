@@ -1,0 +1,17 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# datos de ejecución (cuentas, archivos de usuarios, vectores, trazas)
+databases/*
+!databases/README.md
+
+# artefactos de evaluación y ajuste fino
+evaluacion/muestras/
+evaluacion/resultados/
+finetuning/data/train.jsonl
+finetuning/data/valid.jsonl
+finetuning/data/manual.jsonl
+finetuning/adapters/

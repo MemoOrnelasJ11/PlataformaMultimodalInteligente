@@ -1,0 +1,2 @@
+# Dependencias extra solo para el ajuste fino (finetuning/entrenar.sh)
+mlx-vlm[train]==0.8.1

@@ -1,0 +1,1 @@
+"""Plataforma Multimodal Inteligente — backend."""

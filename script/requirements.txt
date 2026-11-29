@@ -1,0 +1,28 @@
+# Plataforma Multimodal Inteligente — dependencias (Mac con Apple Silicon, Python 3.10+)
+# Instalar con ./instalar.sh  (crea script/.venv)
+
+# Modelo único multimodal (texto + imagen + audio) sobre MLX. Trae mlx, mlx-audio y transformers.
+mlx-vlm==0.8.1
+huggingface_hub>=0.30
+
+# API y servidor
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9
+python-dotenv>=1.0
+
+# Recuperación (RAG): base vectorial y BM25 (los embeddings corren con MLX, sin PyTorch)
+qdrant-client>=1.12
+rank-bm25==0.2.2
+
+# Lectura de documentos, imágenes y audio
+pypdf>=5.0
+pypdfium2>=4.30
+python-docx>=1.1
+pillow>=10.3
+numpy>=1.26
+miniaudio>=1.59
+
+# Utilidades: código QR del túnel y pruebas
+qrcode>=7.4
+pytest>=8.0

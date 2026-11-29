@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PMI · Plataforma Multimodal Inteligente</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e5a62'/><path d='M9 22V10h7a4 4 0 0 1 0 8h-7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <!-- Vista: inicio de sesión (RF001 / CU-001) -->
+  <section id="vista-login" class="pantalla-centro" hidden>
+    <form id="form-login" class="tarjeta-login" autocomplete="on">
+      <div class="marca grande"><span class="logo">P</span><div><strong>PMI</strong><small>Plataforma Multimodal Inteligente</small></div></div>
+      <label>Correo<input name="correo" type="email" required autocomplete="username" autofocus></label>
+      <label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label>
+      <p class="error" id="login-error" role="alert"></p>
+      <button class="btn primario ancho" type="submit">Ingresar</button>
+      <p class="nota" id="nota-registro">¿No tienes cuenta? <button type="button" class="enlace" id="btn-ir-registro">Crear cuenta</button></p>
+    </form>
+  </section>
+
+  <!-- Vista: crear cuenta (RF001 / CU-001 alt. 2a) -->
+  <section id="vista-registro" class="pantalla-centro" hidden>
+    <form id="form-registro" class="tarjeta-login" autocomplete="on">
+      <div class="marca grande"><span class="logo">P</span><div><strong>Crear cuenta</strong><small>Plataforma Multimodal Inteligente</small></div></div>
+      <label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label>
+      <label>Correo<input name="correo" type="email" required autocomplete="username"></label>
+      <label>Contraseña<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+      <label>Repite la contraseña<input name="password2" type="password" required minlength="8" autocomplete="new-password"></label>
+      <p class="error" id="registro-error" role="alert"></p>
+      <button class="btn primario ancho" type="submit">Crear cuenta y entrar</button>
+      <p class="nota">¿Ya tienes cuenta? <button type="button" class="enlace" id="btn-ir-login">Inicia sesión</button></p>
+    </form>
+  </section>
+
+  <!-- Vista: cambio de contraseña obligatorio (CU-001 alt. 5a) -->
+  <section id="vista-password" class="pantalla-centro" hidden>
+    <form id="form-password" class="tarjeta-login">
+      <h2>Define tu nueva contraseña</h2>
+      <p class="nota">Ingresaste con una contraseña temporal. Elige una nueva para continuar.</p>
+      <label>Contraseña temporal<input name="actual" type="password" required autocomplete="current-password"></label>
+      <label>Nueva contraseña<input name="nueva" type="password" required minlength="8" autocomplete="new-password"></label>
+      <label>Repite la nueva contraseña<input name="nueva2" type="password" required minlength="8" autocomplete="new-password"></label>
+      <p class="error" id="password-error" role="alert"></p>
+      <button class="btn primario ancho" type="submit">Guardar y continuar</button>
+    </form>
+  </section>
+
+  <!-- Vista: aplicación -->
+  <div id="vista-app" class="app" hidden>
+    <aside class="barra" id="barra">
+      <div class="marca"><span class="logo">P</span><div><strong>PMI</strong><small>Multimodal</small></div></div>
+      <button class="btn nuevo" id="btn-nueva">＋ Nueva conversación</button>
+      <nav class="nav">
+        <button data-vista="chat" class="activo">💬 Chat</button>
+        <button data-vista="archivos">🗂️ Mis archivos</button>
+        <button data-vista="monitoreo" class="solo-admin">📈 Monitoreo</button>
+        <button data-vista="usuarios" class="solo-admin">👥 Usuarios</button>
+      </nav>
+      <div class="titulo-lista">Conversaciones</div>
+      <input type="search" class="buscar-conv" id="buscar-conv" placeholder="Buscar conversaciones…" aria-label="Buscar conversaciones">
+      <ul class="conversaciones" id="lista-conversaciones"></ul>
+      <div class="pie-barra">
+        <div class="salud" id="salud" title="Estado de la plataforma"><span class="punto"></span><span class="texto">Verificando…</span></div>
+        <div class="usuario-menu">
+          <div class="avatar" id="avatar">?</div>
+          <div class="usuario-datos"><strong id="usuario-nombre"></strong><small id="usuario-perfil"></small></div>
+          <button class="icono" id="btn-salir" title="Cerrar sesión">⏻</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="principal">
+      <button class="icono menu-movil" id="btn-menu" aria-label="Conversaciones">☰ <span>Conversaciones</span></button>
+
+      <!-- Chat (RF005, RF006, RF009, RF010) -->
+      <section class="vista" id="vista-chat">
+        <header class="cabecera-chat" id="cabecera-chat" hidden>
+          <h2 id="titulo-chat"></h2>
+          <div class="archivos-chat" id="archivos-chat"></div>
+        </header>
+        <div class="mensajes" id="mensajes">
+          <div class="bienvenida" id="bienvenida">
+            <h1>¿Qué quieres analizar hoy?</h1>
+            <p>Adjunta un documento, una imagen o un audio con el clip 📎. Si no escribes nada, te digo qué tipo de archivo es y te doy un resumen. También puedes preguntar sobre todos tus archivos.</p>
+            <div class="sugerencias">
+              <button data-tipo="documento">📄 Analizar un documento</button>
+              <button data-tipo="imagen">🖼️ Describir una imagen</button>
+              <button data-tipo="audio">🎧 Transcribir un audio</button>
+            </div>
+          </div>
+        </div>
+        <form class="compositor" id="compositor">
+          <div class="adjuntos" id="adjuntos"></div>
+          <div class="fila-compositor">
+            <div class="clip">
+              <button type="button" class="icono" id="btn-clip" title="Adjuntar archivo" aria-haspopup="menu">📎</button>
+              <div class="menu-tipos" id="menu-tipos" role="menu" hidden>
+                <button type="button" data-tipo="documento"><span>📄</span><div><strong>Documento</strong><small>PDF, DOCX, TXT, MD, CSV</small></div></button>
+                <button type="button" data-tipo="imagen"><span>🖼️</span><div><strong>Imagen</strong><small>JPG, PNG, WEBP</small></div></button>
+                <button type="button" data-tipo="audio"><span>🎧</span><div><strong>Audio</strong><small>MP3, WAV, M4A, OGG, FLAC</small></div></button>
+                <button type="button" data-tipo="mis-archivos"><span>📚</span><div><strong>De mis archivos</strong><small>Reutiliza algo que ya cargaste</small></div></button>
+                <button type="button" data-tipo="cualquiera"><span>📁</span><div><strong>Cualquier formato admitido</strong><small>Se detecta automáticamente</small></div></button>
+              </div>
+            </div>
+            <textarea id="entrada" rows="1" maxlength="4000" placeholder="Pregunta o instrucción (opcional si adjuntas un archivo)…"></textarea>
+            <button class="btn primario enviar" id="btn-enviar" type="submit" disabled title="Enviar">➤</button>
+          </div>
+          <input type="file" id="input-archivo" multiple hidden>
+          <p class="nota-compositor">Las respuestas se generan con un modelo local y pueden contener imprecisiones: verifica con las fuentes citadas.</p>
+        </form>
+      </section>
+
+      <!-- Archivos (RF002, RF004) -->
+      <section class="vista" id="vista-archivos" hidden>
+        <header class="cabecera">
+          <div><h1>Archivos</h1><p class="nota" id="archivos-sub">Tu base de conocimiento: todo lo que cargas queda disponible para tus consultas.</p></div>
+          <button class="btn primario" id="btn-cargar">＋ Cargar</button>
+        </header>
+        <div class="filtros">
+          <input type="search" id="filtro-texto" placeholder="Buscar por nombre…">
+          <select id="filtro-tipo"><option value="">Todos los tipos</option><option value="documento">Documento</option><option value="texto">Texto</option><option value="imagen">Imagen</option><option value="audio">Audio</option></select>
+          <select id="filtro-estado"><option value="">Todos los estados</option><option value="en_cola">En cola</option><option value="procesando">Procesando</option><option value="listo">Listo</option><option value="error">Error</option></select>
+          <label class="solo-admin interruptor"><input type="checkbox" id="filtro-todos"> Ver archivos de todos los usuarios</label>
+        </div>
+        <div class="tabla-envoltura"><table class="tabla" id="tabla-archivos">
+          <thead><tr><th data-orden="nombre">Nombre</th><th data-orden="modalidad">Tipo</th><th data-orden="propietario" class="col-prop">Propietario</th><th data-orden="tamano">Tamaño</th><th data-orden="creado">Fecha de carga</th><th data-orden="estado">Estado</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="vacio" id="archivos-vacio" hidden><p>Aún no hay archivos.</p><button class="btn" id="btn-cargar-vacio">＋ Cargar</button></div>
+      </section>
+
+      <!-- Monitoreo (RF007) -->
+      <section class="vista" id="vista-monitoreo" hidden>
+        <header class="cabecera">
+          <div><h1>Monitoreo</h1><p class="nota" id="monitoreo-verificado"></p></div>
+          <div class="filtros compacto">
+            <label>Desde <input type="date" id="mon-desde"></label>
+            <label>Hasta <input type="date" id="mon-hasta"></label>
+            <button class="btn" id="mon-actualizar">Actualizar</button>
+          </div>
+        </header>
+        <div class="kpis" id="kpis"></div>
+        <h2>Estado de los servicios</h2>
+        <div class="servicios" id="servicios"></div>
+        <h2>Solicitudes registradas</h2>
+        <div class="tabla-envoltura"><table class="tabla" id="tabla-solicitudes">
+          <thead><tr><th>Fecha</th><th>Usuario</th><th>Tipo</th><th>Ruta</th><th>Latencia</th><th>Tokens (ent./sal.)</th><th>Fragm.</th><th>Relevancia</th><th>Apego</th><th>Estado</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <h2>Bitácora de auditoría</h2>
+        <div class="tabla-envoltura"><table class="tabla" id="tabla-eventos">
+          <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr></thead><tbody></tbody>
+        </table></div>
+      </section>
+
+      <!-- Usuarios (RF008) -->
+      <section class="vista" id="vista-usuarios" hidden>
+        <header class="cabecera">
+          <div><h1>Usuarios</h1><p class="nota">Registra cuentas, asigna perfiles y desactiva accesos.</p></div>
+          <button class="btn primario" id="btn-nuevo-usuario">＋ Nuevo usuario</button>
+        </header>
+        <div class="tabla-envoltura"><table class="tabla" id="tabla-usuarios">
+          <thead><tr><th>Nombre</th><th>Correo</th><th>Perfil</th><th>Estado</th><th>Último acceso</th><th></th></tr></thead><tbody></tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Ventana de carga (CU-002) -->
+  <dialog id="dlg-carga" class="dialogo">
+    <form method="dialog" class="dialogo-cabecera"><h2>Cargar archivos</h2><button class="icono" aria-label="Cerrar">✕</button></form>
+    <label class="zona-soltar" id="zona-soltar">
+      <input type="file" id="input-carga" multiple hidden>
+      <span class="grande">⬆️</span>
+      <strong>Arrastra aquí tus archivos o haz clic para seleccionarlos</strong>
+      <small id="formatos-admitidos">Formatos: PDF, DOCX, TXT, MD, CSV, JPG, PNG, WEBP, MP3, WAV, M4A, OGG, FLAC</small>
+    </label>
+    <ul class="lista-carga" id="lista-carga"></ul>
+  </dialog>
+
+  <dialog id="dlg-general" class="dialogo"></dialog>
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
